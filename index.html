@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ef">
+<title>Silvia Shop — Boutique</title>
+<style>
+:root{--ivory:#f8f5ef;--ink:#221e1a;--gold:#ddc8a9;--muted:#62564b;--line:#d6cbbd;--serif:"Baskerville","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.5 system-ui,sans-serif}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #876442;outline-offset:4px}img{display:block;width:100%;object-fit:cover}h1,h2,h3,p{margin:0}h1,h2,h3,.wordmark{font-family:var(--serif);font-weight:400}h2{font-size:clamp(2.6rem,6vw,5rem);line-height:1}.eyebrow,.wordmark,.cta,.nav,legend{letter-spacing:.14em;text-transform:uppercase}.eyebrow,.nav,legend{font-size:.73rem;font-weight:650}.wrap{width:min(90%,1320px);margin:auto}.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;min-height:84px}.wordmark{font-size:clamp(1.35rem,3vw,2rem);text-decoration:none;white-space:nowrap}.nav,.tools{display:flex;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap}.nav a{text-decoration:none}.tools{justify-content:flex-end}.plain{background:none;border:0;padding:8px 0}.heart{font-size:1.55rem;line-height:1;min-width:42px;min-height:42px}.hero{background:#28211d;color:#fff4e6;display:grid;grid-template-columns:1fr 1fr;min-height:min(650px,70vw);position:relative}.hero-copy{padding:clamp(36px,7vw,125px);align-self:center;z-index:1}.hero h1{font-size:clamp(3.4rem,7.8vw,8.2rem);line-height:.91;letter-spacing:-.05em;margin:.22em 0}.hero-copy p:not(.eyebrow){color:#eedec9;margin-bottom:1.8rem}.hero-media{position:relative;overflow:hidden}.hero-media img{height:100%;position:absolute;object-position:center 42%}.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#28211d77,transparent 28%);pointer-events:none}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 19px;background:var(--gold);color:var(--ink);text-decoration:none;border:0;font-size:.73rem;font-weight:700;text-align:center}.section{padding:clamp(60px,8vw,115px) 0}.section-title{margin:.28em 0 .55em}.collections,.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,36px)}.collection{text-decoration:none}.collection img{aspect-ratio:3/4}.collection span{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font:clamp(1.3rem,3vw,2rem) var(--serif)}.collection span::after{content:"↗";font:1rem system-ui}.collection img,.photo img{transition:filter .25s}.collection:hover img,.photo:hover img{filter:brightness(1.1)}.catalogue{border-top:1px solid var(--line)}.controls{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}.search{display:grid;gap:5px;width:min(100%,300px);font-size:.82rem}.search input{padding:10px;border:1px solid var(--line);background:#fffaf3;width:100%;border-radius:0}.filters{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}.filters legend{margin-bottom:6px}.chip{padding:8px 12px;border:1px solid var(--line);background:none;min-height:42px}.chip[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}.results{color:var(--muted);font-size:.85rem;margin-bottom:22px}.product{position:relative}.photo{background:#e8dfd3;border:0;padding:0;display:block;width:100%;overflow:hidden}.photo img{aspect-ratio:3/4}.save{position:absolute;top:8px;right:8px;border:0;border-radius:50%;background:#fffcf2;color:#332121}.product h3{margin:10px 0 2px;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.15}.product .meta,.muted{color:var(--muted);font-size:.85rem}.features{display:grid;grid-template-columns:1fr 1fr}.feature{padding:clamp(35px,6vw,100px);background:#e7d8c4}.feature:nth-child(2){background:#302620;color:#f8ebd9}.feature h2{margin:.2em 0}.feature p:last-of-type{margin:0 0 1.4rem}.footer{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap;padding:45px 0}.footer .links{display:flex;gap:14px;flex-wrap:wrap}.footer .links a{overflow-wrap:anywhere}dialog{border:0;background:var(--ivory);color:var(--ink);padding:0;width:min(760px,94vw);max-height:90dvh}dialog::backdrop{background:#160f0bc0}.detail-grid{display:grid;grid-template-columns:1fr 1fr}.detail-grid img{max-height:78dvh;min-height:100%}.detail-copy{padding:clamp(22px,4vw,50px);align-self:center}.detail-copy h2{font-size:clamp(2rem,4vw,3.8rem);margin:.2em 0}.detail-copy p{margin-bottom:1rem}.detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.close{position:absolute;top:8px;right:8px;border:0;border-radius:50%;background:var(--ivory);width:44px;height:44px;font-size:1.4rem}.status{margin-top:10px}.status:empty{display:none}[hidden]{display:none!important}
+@media(max-width:850px){.mast{grid-template-columns:1fr auto;min-height:65px}.nav{grid-row:2;grid-column:1/-1;border-top:1px solid var(--line);padding:10px 0;justify-content:center}.tools{grid-column:2;grid-row:1}.collections,.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hero{grid-template-columns:1fr;min-height:600px;align-items:end}.hero-media{position:absolute;inset:0}.hero-media img{object-position:center 35%}.hero-media::after{background:linear-gradient(0deg,#211712 3%,#211712b8 35%,transparent 77%)}.hero-copy{align-self:end;padding:34px 5%}.features,.detail-grid{grid-template-columns:1fr}.detail-grid img{height:42dvh;min-height:0;object-fit:contain;background:#e8dfd3}.detail-copy{padding-top:16px}.section-title{margin-bottom:.55em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header class="wrap mast">
+<nav class="nav" aria-label="Silvia Shop"><a href="#collections" data-t="collections"></a><a href="#catalogue" data-t="catalogue"></a><a href="#contact" data-t="contact"></a></nav>
+<a class="wordmark" href="#top">Silvia Shop</a>
+<div class="tools"><button id="language" class="plain" type="button"></button><button id="onlySaved" class="plain heart" type="button" aria-pressed="false">♡</button></div>
+</header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow" data-t="season"></p><h1 data-t="headline"></h1><p data-t="heroText"></p><a class="cta" href="#collections" data-t="discover"></a></div><div class="hero-media"><img id="heroImage" alt="" fetchpriority="high"></div></section>
+<section class="wrap section" id="collections"><p class="eyebrow" data-t="collections"></p><h2 class="section-title" data-t="explore"></h2><div class="collections" id="collectionTiles"></div></section>
+<section class="section catalogue" id="catalogue"><div class="wrap"><p class="eyebrow" data-t="collections"></p><h2 class="section-title" data-t="catalogue"></h2><div class="controls"><fieldset class="filters"><legend data-t="filter"></legend><div class="filters" id="filters"></div></fieldset><label class="search"><span data-t="search"></span><input id="query" type="search" autocomplete="off"></label></div><p class="results" id="results" role="status"></p><div class="products" id="products"></div></div></section>
+<div class="features">
+<section class="feature" id="gift"><p class="eyebrow" data-t="giftKicker"></p><h2 data-t="giftTitle"></h2><p data-t="giftText"></p><a class="cta" id="giftLink" data-t="giftAction"></a></section>
+<section class="feature" id="events"><p class="eyebrow" data-t="events"></p><h2 data-t="eventTitle"></h2><p data-t="eventText"></p><a class="cta" id="eventLink" data-t="eventAction"></a></section>
+</div>
+</main>
+<footer class="wrap footer" id="contact"><div><a class="wordmark" href="#top">Silvia Shop</a><p class="muted" data-t="tagline"></p></div><div class="links"><a id="emailLink">erminadaniela@yahoo.com</a><a id="facebookLink">Facebook</a><a id="visitLink" data-t="visit"></a></div></footer>
+<dialog id="detail" aria-labelledby="detailTitle"><button class="close" id="close" type="button">×</button><div class="detail-grid"><img id="detailImage" alt=""><div class="detail-copy"><div id="detailCategory" class="eyebrow"></div><h2 id="detailTitle"></h2><p id="detailDescription"></p><a id="askProduct" class="cta" data-t="ask"></a><div class="detail-actions"><button class="chip" id="saveProduct" type="button"></button><button class="chip" id="share" type="button" data-t="share"></button></div><div class="status muted" id="shareStatus" role="status"></div><input id="shareUrl" type="url" readonly hidden></div></div></dialog>
+<script>
+const assets = {"7366": "assets/7366.jpg", "7367": "assets/7367.jpg", "7370": "assets/7370.jpg", "7371": "assets/7371.jpg", "7372": "assets/7372.jpg", "7373": "assets/7373.jpg", "7376": "assets/7376.jpg", "7377": "assets/7377.jpg", "7378": "assets/7378.jpg", "7379": "assets/7379.jpg"};
+const products = [
+ ['7379','women','Rochie bordo cu corset','Burgundy corset dress','Rochie lungă cu bust structurat și bretele subțiri.','Long dress with a structured bodice and slim straps.'],
+ ['7376','men','Costum negru elegant','Black tailored suit','Sacou negru croit, prezentat cu cămașă albă și cravată.','Tailored black jacket styled with a white shirt and tie.'],
+ ['7372','outerwear','Palton bej cu cordon','Beige belted coat','Palton lung cu revere ample și cordon în talie.','Long coat with wide lapels and a tie belt.'],
+ ['7371','footwear','Pantofi ivoire din dantelă','Ivory lace heels','Pantofi cu vârf ascuțit și barete subțiri.','Pointed-toe heels with slim straps.'],
+ ['7366','women','Ținută mov cu dantelă','Purple lace outfit','Ținută cu guler înalt, mâneci lungi și nasturi frontali.','High-neck outfit with long sleeves and front buttons.'],
+ ['7370','women','Rochie ivoire cu volane','Ivory ruffle dress','Rochie cu decolteu în V, mâneci lungi și fustă în straturi.','V-neck dress with long sleeves and a tiered skirt.'],
+ ['7378','men','Sacou negru cu revere','Black tailored blazer','Sacou negru cu închidere cu nasturi și revere clasice.','Black single-breasted blazer with classic lapels.'],
+ ['7377','outerwear','Geacă neagră matlasată','Black quilted jacket','Geacă matlasată cu guler înalt și buzunare laterale.','Quilted jacket with a high collar and side pockets.'],
+ ['7367','footwear','Pantofi negri cu baretă','Black ankle-strap heels','Pantofi negri lucioși cu vârf ascuțit și toc subțire.','Glossy black pointed-toe heels with a slim heel.'],
+ ['7373','footwear','Pantofi decupați cu baretă','Cutout slingback heels','Pantofi cu vârf ascuțit, decupaje și baretă la călcâi.','Pointed-toe heels with cutouts and a slingback strap.']
+].map(([id,category,ro,en,descriptionRo,descriptionEn]) => ({id,category,name:{ro,en},description:{ro:descriptionRo,en:descriptionEn}}));
+const words = {
+ ro:{collections:'Colecții',catalogue:'Catalog',contact:'Contact',season:'Colecția de iarnă · 2026',headline:'Eleganță în fiecare detaliu.',heroText:'Descoperă următoarea ta ținută preferată.',discover:'Descoperă colecția',explore:'Explorează colecțiile',all:'Toate',women:'Femei',men:'Bărbați',outerwear:'Haine de exterior',footwear:'Încălțăminte',filter:'Categorie',search:'Caută în catalog',placeholder:'De exemplu, rochie',saved:'Favorite',save:'Adaugă la favorite',remove:'Elimină din favorite',ask:'Întreabă despre produs',share:'Distribuie',copied:'Link copiat.',copyHelp:'Copiază linkul de mai jos.',offline:'Distribuirea prin link este disponibilă când site-ul este găzduit. Pentru detalii, contactează magazinul.',close:'Închide detaliile',empty:'Niciun produs nu corespunde căutării.',emptySaved:'Nu ai încă produse favorite.',count:'produse',one:'1 produs',giftKicker:'Pentru cineva drag',giftTitle:'Dăruiește stil.',giftText:'Întreabă magazinul despre cardurile cadou Silvia Shop.',giftAction:'Întreabă despre carduri',events:'Evenimente',eventTitle:'Ne vedem la Silvia Shop.',eventText:'Contactează magazinul pentru informații despre următorul eveniment.',eventAction:'Întreabă despre evenimente',tagline:'Modă. Eleganță. Individualitate.',visit:'Întreabă cum ajungi',giftSubject:'Carduri cadou Silvia Shop',eventSubject:'Evenimente Silvia Shop',visitSubject:'Adresă Silvia Shop'},
+ en:{collections:'Collections',catalogue:'Catalogue',contact:'Contact',season:'The winter edit · 2026',headline:'Elegance in every detail.',heroText:'Discover your next favourite look.',discover:'Discover the collection',explore:'Explore our collections',all:'All',women:'Women',men:'Men',outerwear:'Outerwear',footwear:'Footwear',filter:'Category',search:'Search the catalogue',placeholder:'For example, dress',saved:'Favourites',save:'Save to favourites',remove:'Remove from favourites',ask:'Ask about this item',share:'Share',copied:'Link copied.',copyHelp:'Copy the link below.',offline:'Product links can be shared once the site is hosted. Contact the shop for product details.',close:'Close product details',empty:'No products match your search.',emptySaved:'You have no saved favourites yet.',count:'products',one:'1 product',giftKicker:'For someone special',giftTitle:'Give the gift of style.',giftText:'Ask the boutique about Silvia Shop gift cards.',giftAction:'Ask about gift cards',events:'Events',eventTitle:'See you at Silvia Shop.',eventText:'Contact the boutique for details about its next event.',eventAction:'Ask about events',tagline:'Fashion. Elegance. Individuality.',visit:'Ask for directions',giftSubject:'Silvia Shop gift cards',eventSubject:'Silvia Shop events',visitSubject:'Silvia Shop address'}
+};
+const $ = id => document.getElementById(id);
+const read = (key, fallback) => {try{return JSON.parse(localStorage.getItem('silvia-v2-'+key)) ?? fallback}catch{return fallback}};
+const write = (key, value) => {try{localStorage.setItem('silvia-v2-'+key, JSON.stringify(value))}catch{}};
+let lang = read('language','ro') === 'en' ? 'en' : 'ro';
+let saved = new Set(read('favourites',[]));
+let category = 'all';
+let savedOnly = false;
+let active = null;
+const categories = ['women','men','outerwear','footwear'];
+const email = 'erminadaniela@yahoo.com';
+const mail = subject => 'mailto:'+email+(subject ? '?subject='+encodeURIComponent(subject) : '');
+const fold = value => value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+const t = key => words[lang][key];
+$('heroImage').src = assets['7372'];
+$('emailLink').href = mail();
+$('facebookLink').href = 'https://www.facebook.com/share/194xi7qsko/?mibextid=wwXIfr';
+function renderCatalogue(){
+ $('onlySaved').textContent = savedOnly ? '♥' : '♡';
+ $('onlySaved').setAttribute('aria-label',t('saved')+' ('+saved.size+')');
+ $('onlySaved').setAttribute('aria-pressed',String(savedOnly));
+ $('filters').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.category===category)));
+ const terms = fold($('query').value).trim().split(/\s+/).filter(Boolean);
+ const visible = products.filter(p => {
+  const searchable = fold([p.name.ro,p.name.en,p.description.ro,p.description.en,words.ro[p.category],words.en[p.category]].join(' '));
+  return (!savedOnly || saved.has(p.id)) && (category==='all' || p.category===category) && terms.every(term=>searchable.includes(term));
+ });
+ $('results').textContent = visible.length===1 ? t('one') : visible.length ? visible.length+' '+t('count') : t(savedOnly && !saved.size ? 'emptySaved' : 'empty');
+ $('products').innerHTML = visible.map(p => `<article class="product"><button class="photo" type="button" data-open="${p.id}" aria-label="${p.name[lang]}"><img loading="lazy" src="${assets[p.id]}" alt="${p.name[lang]}"></button><button type="button" class="save heart" data-save="${p.id}" aria-label="${t(saved.has(p.id)?'remove':'save')} · ${p.name[lang]}" aria-pressed="${saved.has(p.id)}">${saved.has(p.id)?'♥':'♡'}</button><h3>${p.name[lang]}</h3><div class="meta">${t(p.category)}</div></article>`).join('');
+}
+function renderDetail(){
+ if(!active)return;
+ $('detailImage').src=assets[active.id];
+ $('detailImage').alt=active.name[lang];
+ $('detailTitle').textContent=active.name[lang];
+ $('detailCategory').textContent=t(active.category);
+ $('detailDescription').textContent=active.description[lang];
+ $('askProduct').href=mail(active.name[lang]);
+ $('saveProduct').textContent=t(saved.has(active.id)?'remove':'save');
+ $('saveProduct').setAttribute('aria-pressed',String(saved.has(active.id)));
+}
+function renderLanguage(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(node=>node.textContent=t(node.dataset.t));
+ $('language').textContent=lang==='ro'?'EN':'RO';
+ $('language').setAttribute('aria-label',lang==='ro'?'Switch to English':'Schimbă în română');
+ $('close').setAttribute('aria-label',t('close'));
+ $('query').placeholder=t('placeholder');
+ $('giftLink').href=mail(t('giftSubject'));
+ $('eventLink').href=mail(t('eventSubject'));
+ $('visitLink').href=mail(t('visitSubject'));
+ $('collectionTiles').innerHTML=categories.map((key,index)=>`<a class="collection" href="#catalogue" data-category="${key}"><img loading="lazy" src="${assets[products[index].id]}" alt=""><span>${t(key)}</span></a>`).join('');
+ $('filters').innerHTML=['all',...categories].map(key=>`<button class="chip" type="button" data-category="${key}">${t(key)}</button>`).join('');
+ renderCatalogue();
+ renderDetail();
+}
+function resetShare(){
+ $('shareStatus').textContent='';
+ $('shareUrl').hidden=true;
+}
+function syncProduct(){
+ const id=new URL(location.href).searchParams.get('product');
+ active=products.find(product=>product.id===id) ?? null;
+ if(!active){
+  if($('detail').open)$('detail').close();
+  return;
+ }
+ resetShare();
+ renderDetail();
+ if(!$('detail').open)$('detail').showModal();
+}
+function openProduct(id){
+ const url=new URL(location.href);
+ url.searchParams.set('product',id);
+ history.replaceState(null,'',url);
+ syncProduct();
+}
+function closeProduct(){
+ const url=new URL(location.href);
+ url.searchParams.delete('product');
+ history.replaceState(null,'',url);
+ active=null;
+}
+function toggleSave(id){
+ if(saved.has(id))saved.delete(id);else saved.add(id);
+ write('favourites',[...saved]);
+ renderCatalogue();
+ renderDetail();
+}
+document.addEventListener('click',event=>{
+ const item=event.target.closest('[data-category],[data-open],[data-save]');
+ if(!item)return;
+ if(item.dataset.category){
+  category=item.dataset.category;
+  if(item.matches('a')){
+   savedOnly=false;
+   $('query').value='';
+  }
+  renderCatalogue();
+ }else if(item.dataset.open){
+  openProduct(item.dataset.open);
+ }else{
+  toggleSave(item.dataset.save);
+  ($('products').querySelector(`[data-save="${item.dataset.save}"]`)||$('onlySaved')).focus();
+ }
+});
+$('language').onclick=()=>{lang=lang==='ro'?'en':'ro';write('language',lang);renderLanguage()};
+$('onlySaved').onclick=()=>{
+ savedOnly=!savedOnly;
+ category='all';
+ $('query').value='';
+ renderCatalogue();
+ location.hash='catalogue';
+};
+$('query').oninput=renderCatalogue;
+$('close').onclick=()=>$('detail').close();
+$('detail').addEventListener('close',closeProduct);
+$('detail').addEventListener('click',event=>{if(event.target===$('detail'))$('detail').close()});
+$('saveProduct').onclick=()=>{if(active)toggleSave(active.id)};
+$('share').onclick=async()=>{
+ if(!active)return;
+ if(location.protocol==='file:'){
+  $('shareStatus').textContent=t('offline');
+  return;
+ }
+ const current=active;
+ const url=new URL(location.href);
+ url.hash='';
+ try{
+  if(navigator.share){await navigator.share({title:current.name[lang],url:url.href});return}
+ }catch(error){if(error.name==='AbortError')return}
+ try{
+  await navigator.clipboard.writeText(url.href);
+  if(active===current)$('shareStatus').textContent=t('copied');
+ }catch{
+  if(active!==current)return;
+  $('shareStatus').textContent=t('copyHelp');
+  $('shareUrl').hidden=false;
+  $('shareUrl').value=url.href;
+  $('shareUrl').setAttribute('aria-label',t('share'));
+  $('shareUrl').select();
+ }
+};
+window.addEventListener('popstate',syncProduct);
+renderLanguage();
+syncProduct();
+</script>
+</body>
+</html>
