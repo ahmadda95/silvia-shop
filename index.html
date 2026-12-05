@@ -5,14 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f5ef">
 <title>Silvia Shop — Boutique</title>
-
- 
 <style>
 :root{--ivory:#f8f5ef;--ink:#221e1a;--gold:#ddc8a9;--muted:#62564b;--line:#d6cbbd;--serif:"Baskerville","Palatino Linotype",Georgia,serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.5 system-ui,sans-serif}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #876442;outline-offset:4px}img{display:block;width:100%;object-fit:cover}h1,h2,h3,p{margin:0}h1,h2,h3,.wordmark{font-family:var(--serif);font-weight:400}h2{font-size:clamp(2.6rem,6vw,5rem);line-height:1}.eyebrow,.wordmark,.cta,.nav,legend{letter-spacing:.14em;text-transform:uppercase}.eyebrow,.nav,legend{font-size:.73rem;font-weight:650}.wrap{width:min(90%,1320px);margin:auto}.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;min-height:84px}.wordmark{font-size:clamp(1.35rem,3vw,2rem);text-decoration:none;white-space:nowrap}.nav,.tools{display:flex;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap}.nav a{text-decoration:none}.tools{justify-content:flex-end}.plain{background:none;border:0;padding:8px 0}.heart{font-size:1.55rem;line-height:1;min-width:42px;min-height:42px}.hero{background:#28211d;color:#fff4e6;display:grid;grid-template-columns:1fr 1fr;min-height:min(650px,70vw);position:relative}.hero-copy{padding:clamp(36px,7vw,125px);align-self:center;z-index:1}.hero h1{font-size:clamp(3.4rem,7.8vw,8.2rem);line-height:.91;letter-spacing:-.05em;margin:.22em 0}.hero-copy p:not(.eyebrow){color:#eedec9;margin-bottom:1.8rem}.hero-media{position:relative;overflow:hidden}.hero-media img{height:100%;position:absolute;object-position:center 42%}.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#28211d77,transparent 28%);pointer-events:none}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 19px;background:var(--gold);color:var(--ink);text-decoration:none;border:0;font-size:.73rem;font-weight:700;text-align:center}.section{padding:clamp(60px,8vw,115px) 0}.section-title{margin:.28em 0 .55em}.collections,.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,36px)}.collection{text-decoration:none}.collection img{aspect-ratio:3/4}.collection span{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font:clamp(1.3rem,3vw,2rem) var(--serif)}.collection span::after{content:"↗";font:1rem system-ui}.collection img,.photo img{transition:filter .25s}.collection:hover img,.photo:hover img{filter:brightness(1.1)}.catalogue{border-top:1px solid var(--line)}.controls{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}.search{display:grid;gap:5px;width:min(100%,300px);font-size:.82rem}.search input{padding:10px;border:1px solid var(--line);background:#fffaf3;width:100%;border-radius:0}.filters{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}.filters legend{margin-bottom:6px}.chip{padding:8px 12px;border:1px solid var(--line);background:none;min-height:42px}.chip[aria-pressed=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}.results{color:var(--muted);font-size:.85rem;margin-bottom:22px}.product{position:relative}.photo{background:#e8dfd3;border:0;padding:0;display:block;width:100%;overflow:hidden}.photo img{aspect-ratio:3/4}.save{position:absolute;top:8px;right:8px;border:0;border-radius:50%;background:#fffcf2;color:#332121}.product h3{margin:10px 0 2px;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.15}.product .meta,.muted{color:var(--muted);font-size:.85rem}.features{display:grid;grid-template-columns:1fr 1fr}.feature{padding:clamp(35px,6vw,100px);background:#e7d8c4}.feature:nth-child(2){background:#302620;color:#f8ebd9}.feature h2{margin:.2em 0}.feature p:last-of-type{margin:0 0 1.4rem}.footer{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap;padding:45px 0}.footer .links{display:flex;gap:14px;flex-wrap:wrap}.footer .links a{overflow-wrap:anywhere}dialog{border:0;background:var(--ivory);color:var(--ink);padding:0;width:min(760px,94vw);max-height:90dvh}dialog::backdrop{background:#160f0bc0}.detail-grid{display:grid;grid-template-columns:1fr 1fr}.detail-grid img{max-height:78dvh;min-height:100%}.detail-copy{padding:clamp(22px,4vw,50px);align-self:center}.detail-copy h2{font-size:clamp(2rem,4vw,3.8rem);margin:.2em 0}.detail-copy p{margin-bottom:1rem}.detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.close{position:absolute;top:8px;right:8px;border:0;border-radius:50%;background:var(--ivory);width:44px;height:44px;font-size:1.4rem}.status{margin-top:10px}.status:empty{display:none}[hidden]{display:none!important}
 @media(max-width:850px){.mast{grid-template-columns:1fr auto;min-height:65px}.nav{grid-row:2;grid-column:1/-1;border-top:1px solid var(--line);padding:10px 0;justify-content:center}.tools{grid-column:2;grid-row:1}.collections,.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hero{grid-template-columns:1fr;min-height:600px;align-items:end}.hero-media{position:absolute;inset:0}.hero-media img{object-position:center 35%}.hero-media::after{background:linear-gradient(0deg,#211712 3%,#211712b8 35%,transparent 77%)}.hero-copy{align-self:end;padding:34px 5%}.features,.detail-grid{grid-template-columns:1fr}.detail-grid img{height:42dvh;min-height:0;object-fit:contain;background:#e8dfd3}.detail-copy{padding-top:16px}.section-title{margin-bottom:.55em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important}}
+/* Editorial campaign */
+.mast{min-height:74px}.wordmark{letter-spacing:.19em}
+.hero{isolation:isolate;display:grid;grid-template-columns:1fr;min-height:clamp(600px,76svh,840px);align-items:end;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:-1;background:#32241e}
+.hero-frame{position:absolute;inset:0;display:grid;grid-template-columns:56fr 44fr;opacity:0;transition:opacity .85s ease}
+.hero-frame.current{opacity:1}
+.hero-frame img{position:static;height:100%;min-height:0;object-position:50% 34%;transform:scale(1.035);transition:transform 9s linear}
+.hero-frame.current img{transform:scale(1.10)}
+.hero-frame img:first-child{border-right:1px solid #f4e3d360}
+.hero-media::after{background:linear-gradient(90deg,#1d120de0 0%,#1d120d6e 49%,transparent 80%),linear-gradient(0deg,#190f0cbb,transparent 58%)}
+.hero-copy{width:min(90%,1320px);margin:0 auto;padding:68px 0 118px;align-self:end}
+.hero h1{max-width:11ch;font-size:clamp(4rem,8vw,9rem);line-height:.86;text-wrap:balance;letter-spacing:-.055em}
+.hero-copy p:not(.eyebrow){max-width:28rem}
+.hero-controls{position:absolute;bottom:25px;left:5%;right:5%;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.hero-picks{display:flex;gap:8px}.hero-dot,.hero-toggle{background:#1d120d55;color:#fff4e6;border:1px solid #fff4e690;min-width:44px;min-height:44px}
+.hero-dot[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}.hero-toggle{font-size:1.13rem}
+.cta{transition:background .22s,color .22s}.cta:hover{background:#fff4e5}
+#collections .section-title{max-width:10ch}.collections{align-items:start}
+.collection{display:block;position:relative;overflow:hidden;background:#382c25;color:#fff9ee}
+.collection:nth-child(even){margin-top:42px}
+.collection img{aspect-ratio:3/4;transition:transform .65s ease,filter .3s ease}
+.collection::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#180d09c9);pointer-events:none}
+.collection span{position:absolute;inset:auto 0 0;padding:16px;z-index:1;border:0}
+.collection:hover img,.collection:focus-visible img,.photo:hover img,.photo:focus-visible img{transform:scale(1.045);filter:brightness(1.05)}
+.photo img{transition:transform .55s ease,filter .3s ease}
+.features{overflow:hidden}.feature{position:relative;isolation:isolate;min-height:490px;display:flex;flex-direction:column;justify-content:end;align-items:start}
+#gift{background:#e2cdb2;overflow:hidden}.gift-visual{position:relative;align-self:center;display:grid;place-items:center;transform:rotate(-8deg);margin:0 0 28px;width:min(78%,285px);aspect-ratio:1.62;border:1px solid #e6ca9e75;outline:6px solid #352521;outline-offset:-1px;background:radial-gradient(ellipse at 70% 0%,#62493a,#30231e 70%);box-shadow:16px 21px 30px #4d302946;color:#f1d6ae}.gift-visual .wordmark{font-size:clamp(1rem,3vw,1.56rem)}
+#events{color:#fff3e1;background:#281a16}.event-image{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-position:50% 38%}
+#events::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#231610 4%,#231610de 36%,#2316101a 100%)}
+.reveal-ready{opacity:0;transform:translateY(22px)}.reveal-ready.reveal-visible{opacity:1;transform:none;transition:opacity .55s,transform .55s}
+@media(max-width:850px){.mast{min-height:94px}}
+@media(max-width:560px){
+ .hero{min-height:clamp(560px,76svh,710px)}
+ .hero-frame{grid-template-columns:1fr}.hero-frame img:first-child{border:0}.hero-frame img+img{display:none}
+ .hero-media::after{background:linear-gradient(0deg,#21140ef5 0%,#21140eba 34%,#21140e20 70%)}
+ .hero-copy{padding:42px 0 94px}.hero h1{font-size:clamp(3.35rem,12.5vw,5.25rem)}
+ .hero-copy p:not(.eyebrow){margin-bottom:1.15rem}.hero-controls{bottom:15px}
+ .collection:nth-child(even){margin-top:25px}.collection span{padding:10px}
+ .feature{min-height:440px}
+}
+@media(prefers-reduced-motion:reduce){.hero-frame img,.hero-frame.current img{transform:none}.reveal-ready{opacity:1;transform:none}}
 </style>
 </head>
 <body id="top">
@@ -22,12 +61,16 @@
 <div class="tools"><button id="language" class="plain" type="button"></button><button id="onlySaved" class="plain heart" type="button" aria-pressed="false">♡</button></div>
 </header>
 <main>
-<section class="hero"><div class="hero-copy"><p class="eyebrow" data-t="season"></p><h1 data-t="headline"></h1><p data-t="heroText"></p><a class="cta" href="#collections" data-t="discover"></a></div><div class="hero-media"><img id="heroImage" alt="" fetchpriority="high"></div></section>
+<section class="hero" aria-labelledby="heroTitle">
+<div class="hero-media" id="heroMedia" aria-hidden="true"></div>
+<div class="hero-copy"><p class="eyebrow" id="heroKicker"></p><h1 id="heroTitle" data-t="headline"></h1><p id="heroText"></p><a class="cta" id="heroAction" href="#collections" data-t="discover"></a></div>
+<div class="hero-controls"><div class="hero-picks" id="heroPicks" role="group"></div><button id="heroToggle" class="hero-toggle" type="button"></button></div>
+</section>
 <section class="wrap section" id="collections"><p class="eyebrow" data-t="collections"></p><h2 class="section-title" data-t="explore"></h2><div class="collections" id="collectionTiles"></div></section>
 <section class="section catalogue" id="catalogue"><div class="wrap"><p class="eyebrow" data-t="collections"></p><h2 class="section-title" data-t="catalogue"></h2><div class="controls"><fieldset class="filters"><legend data-t="filter"></legend><div class="filters" id="filters"></div></fieldset><label class="search"><span data-t="search"></span><input id="query" type="search" autocomplete="off"></label></div><p class="results" id="results" role="status"></p><div class="products" id="products"></div></div></section>
 <div class="features">
-<section class="feature" id="gift"><p class="eyebrow" data-t="giftKicker"></p><h2 data-t="giftTitle"></h2><p data-t="giftText"></p><a class="cta" id="giftLink" data-t="giftAction"></a></section>
-<section class="feature" id="events"><p class="eyebrow" data-t="events"></p><h2 data-t="eventTitle"></h2><p data-t="eventText"></p><a class="cta" id="eventLink" data-t="eventAction"></a></section>
+<section class="feature" id="gift"><div class="gift-visual" aria-hidden="true"><span class="wordmark">Silvia Shop</span></div><p class="eyebrow" data-t="giftKicker"></p><h2 data-t="giftTitle"></h2><p data-t="giftText"></p><a class="cta" id="giftLink" data-t="giftAction"></a></section>
+<section class="feature" id="events"><img class="event-image" id="eventImage" loading="lazy" alt=""><p class="eyebrow" data-t="events"></p><h2 data-t="eventTitle"></h2><p data-t="eventText"></p><a class="cta" id="eventLink" data-t="eventAction"></a></section>
 </div>
 </main>
 <footer class="wrap footer" id="contact"><div><a class="wordmark" href="#top">Silvia Shop</a><p class="muted" data-t="tagline"></p></div><div class="links"><a id="emailLink">erminadaniela@yahoo.com</a><a id="facebookLink">Facebook</a><a id="visitLink" data-t="visit"></a></div></footer>
@@ -63,7 +106,94 @@ const email = 'erminadaniela@yahoo.com';
 const mail = subject => 'mailto:'+email+(subject ? '?subject='+encodeURIComponent(subject) : '');
 const fold = value => value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 const t = key => words[lang][key];
-$('heroImage').src = assets['7372'];
+const edits = [
+ {photos:['7372','7371'], label:'season', category:'all', title:null, intro:null},
+ {photos:['7379','7370'], label:'women', category:'women',
+  title:{ro:'Eleganță de seară.',en:'Evening elegance.'}, intro:{ro:'Rochii și ținute pentru ocazii speciale.',en:'Dresses and outfits for special occasions.'}},
+ {photos:['7376','7378'], label:'men', category:'men',
+  title:{ro:'Linii impecabile.',en:'Sharp silhouettes.'}, intro:{ro:'Croieli clasice și detalii discrete.',en:'Classic tailoring and considered details.'}}
+];
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let currentEdit = 0;
+let playing = !motion.matches;
+let rotation;
+const hero = document.querySelector('.hero');
+$('eventImage').src = assets['7366'];
+$('heroMedia').innerHTML = edits.map((edit,index) =>
+ '<div class="hero-frame">'+edit.photos.map((id,position)=>
+  '<img alt="" '+(index===0&&position===0?'fetchpriority="high" ':'')+'src="'+assets[id]+'">').join('')+'</div>'
+).join('');
+$('heroPicks').innerHTML = edits.map((edit,index)=>
+ '<button class="hero-dot" type="button" data-edit="'+index+'">'+(index+1)+'</button>'
+).join('');
+function renderHero(){
+ const edit=edits[currentEdit];
+ $('heroKicker').textContent=t(edit.label);
+ $('heroTitle').textContent=edit.title?.[lang] ?? t('headline');
+ $('heroText').textContent=edit.intro?.[lang] ?? t('heroText');
+ $('heroAction').href=edit.category==='all'?'#collections':'#catalogue';
+ $('heroPicks').setAttribute('aria-label',lang==='ro'?'Selectează colecția':'Choose a collection');
+ [...$('heroMedia').children].forEach((frame,index)=>frame.classList.toggle('current',index===currentEdit));
+ [...$('heroPicks').children].forEach((button,index)=>{
+  button.setAttribute('aria-label',t(edits[index].label));
+  button.setAttribute('aria-pressed',String(index===currentEdit));
+ });
+ $('heroToggle').textContent=playing?'Ⅱ':'▶';
+ $('heroToggle').setAttribute('aria-label',playing
+  ? (lang==='ro'?'Oprește rotația':'Pause slideshow')
+  : (lang==='ro'?'Pornește rotația':'Play slideshow'));
+}
+function scheduleHero(){
+ clearTimeout(rotation);
+ if(playing&&!document.hidden)rotation=setTimeout(()=>{
+  currentEdit=(currentEdit+1)%edits.length;
+  renderHero();
+  scheduleHero();
+ },8000);
+}
+$('heroPicks').addEventListener('click',event=>{
+ const button=event.target.closest('[data-edit]');
+ if(!button)return;
+ currentEdit=Number(button.dataset.edit);
+ renderHero();
+ scheduleHero();
+});
+$('heroToggle').onclick=()=>{
+ playing=!playing;
+ renderHero();
+ scheduleHero();
+};
+hero.addEventListener('focusin',event=>{
+ if(event.target===$('heroToggle')||!playing)return;
+ playing=false;
+ renderHero();
+ scheduleHero();
+});
+motion.addEventListener('change',event=>{
+ if(event.matches){playing=false;renderHero();scheduleHero()}
+});
+document.addEventListener('visibilitychange',scheduleHero);
+$('heroAction').addEventListener('click',()=>{
+ const edit=edits[currentEdit];
+ if(edit.category==='all')return;
+ category=edit.category;
+ savedOnly=false;
+ $('query').value='';
+ renderCatalogue();
+});
+if('IntersectionObserver' in window&&!motion.matches){
+ const reveal=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   entry.target.classList.add('reveal-visible');
+   reveal.unobserve(entry.target);
+  });
+ });
+ document.querySelectorAll('#collections .section-title,#collectionTiles,#gift,#events').forEach(section=>{
+  section.classList.add('reveal-ready');
+  reveal.observe(section);
+ });
+}
 $('emailLink').href = mail();
 $('facebookLink').href = 'https://www.facebook.com/share/194xi7qsko/?mibextid=wwXIfr';
 function renderCatalogue(){
@@ -96,6 +226,7 @@ function renderLanguage(){
  $('language').textContent=lang==='ro'?'EN':'RO';
  $('language').setAttribute('aria-label',lang==='ro'?'Switch to English':'Schimbă în română');
  $('close').setAttribute('aria-label',t('close'));
+ renderHero();
  $('query').placeholder=t('placeholder');
  $('giftLink').href=mail(t('giftSubject'));
  $('eventLink').href=mail(t('eventSubject'));
@@ -194,6 +325,7 @@ $('share').onclick=async()=>{
 };
 window.addEventListener('popstate',syncProduct);
 renderLanguage();
+scheduleHero();
 syncProduct();
 </script>
 </body>
