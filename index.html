@@ -169,7 +169,9 @@ h2{font-size:clamp(2.5rem,6vw,5.4rem);line-height:1;letter-spacing:-.025em}
 .p-info{padding-top:14px;opacity:0;transition:opacity .8s calc(var(--d,0ms) + .5s)}
 .product.in .p-info{opacity:1}
 .product h3{font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.15;letter-spacing:-.01em}
-.meta{color:var(--muted);font-size:.9rem}
+.meta{color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.photo img.alt{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease),transform 1.5s var(--ease)}
+.product.in .photo:hover img.alt{opacity:1}
 @media(min-width:851px){.product:nth-child(4n+2),.product:nth-child(4n+4){margin-top:clamp(24px,4vw,64px)}}
 
 /* ---------- Features ---------- */
@@ -211,7 +213,15 @@ dialog[open]::backdrop{animation:fade .5s}
 @keyframes dlg{from{opacity:0;transform:translateY(50px) scale(.95)}}
 @keyframes fade{from{opacity:0}}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);padding:clamp(18px,3vw,36px)}
-.detail-media{border-radius:var(--arch);overflow:hidden;background:var(--blush);aspect-ratio:3/4;align-self:start}
+.detail-visual{display:grid;gap:12px;align-self:start}
+.detail-media{border-radius:var(--arch);overflow:hidden;background:var(--blush);aspect-ratio:3/4}
+.detail-media{transition:border-radius .7s var(--ease)}
+.detail-media.flat{border-radius:24px 24px 0 0}
+.thumbs{display:flex;gap:10px;justify-content:center}
+.thumbs button{width:58px;height:76px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--blush);opacity:.6;transition:opacity .3s,border-color .3s,transform .4s var(--ease)}
+.thumbs button:hover{opacity:1;transform:translateY(-3px)}
+.thumbs button[aria-pressed=true]{opacity:1;border-color:var(--wine)}
+.thumbs img{height:100%}
 .detail-media img{height:100%}
 dialog[open] .detail-media{animation:curtain-in 1.2s var(--ease-io) .1s backwards}
 @keyframes curtain-in{from{clip-path:inset(100% 0 0 0)}}
@@ -241,7 +251,8 @@ dialog[open] .detail-media{animation:curtain-in 1.2s var(--ease-io) .1s backward
   .features{grid-template-columns:1fr}
   .feature{min-height:520px}
   .detail-grid{grid-template-columns:1fr}
-  .detail-media{aspect-ratio:4/5;max-height:50dvh;width:min(100%,360px);justify-self:center}
+  .detail-visual{width:min(100%,340px);justify-self:center}
+  .detail-media{aspect-ratio:4/5;max-height:46dvh}
 }
 @media(max-width:480px){
   .c-arrow{display:none}
@@ -295,7 +306,7 @@ dialog[open] .detail-media{animation:curtain-in 1.2s var(--ease-io) .1s backward
           <text><textPath href="#circ" id="badgeText" textLength="284" lengthAdjust="spacing"></textPath></text>
           <text class="mid" x="60" y="69" text-anchor="middle">S</text>
         </svg>
-        <button class="float-shoe" type="button" data-open="7371" data-cursor aria-label="Pantofi / Heels"><span class="float-in"><img id="floatImage" alt=""></span></button>
+        <button class="float-shoe" type="button" data-open="S010" data-cursor aria-label="Pantofi / Heels"><span class="float-in"><img id="floatImage" alt=""></span></button>
       </div>
     </div>
   </section>
@@ -346,7 +357,7 @@ dialog[open] .detail-media{animation:curtain-in 1.2s var(--ease-io) .1s backward
 <dialog id="detail" aria-labelledby="detailTitle">
   <button class="close" id="close" type="button">×</button>
   <div class="detail-grid">
-    <div class="detail-media"><img id="detailImage" alt=""></div>
+    <div class="detail-visual"><div class="detail-media"><img id="detailImage" alt=""></div><div class="thumbs" id="thumbs"></div></div>
     <div class="detail-copy">
       <div id="detailCategory"></div>
       <h2 id="detailTitle"></h2>
@@ -363,25 +374,34 @@ dialog[open] .detail-media{animation:curtain-in 1.2s var(--ease-io) .1s backward
 </dialog>
 
 <script>
-const assets = {"7366":"assets/7366.jpg","7367":"assets/7367.jpg","7370":"assets/7370.jpg","7371":"assets/7371.jpg","7372":"assets/7372.jpg","7373":"assets/7373.jpg","7376":"assets/7376.jpg","7377":"assets/7377.jpg","7378":"assets/7378.jpg","7379":"assets/7379.jpg"};
-/* Where each photo is cropped so the garment stays in frame */
-const focus = {"7366":"50% 35%","7367":"60% 60%","7370":"50% 45%","7371":"55% 60%","7372":"50% 30%","7373":"28% 62%","7376":"50% 35%","7377":"50% 45%","7378":"50% 40%","7379":"50% 35%"};
-const collectionImage = {women:'7379',men:'7376',outerwear:'7377',footwear:'7371'};
+/* Photos live in assets/<CODE>/<CODE>_Display.webp (clean shot) and <CODE>_Ad_Card.webp (model + code card) */
+const shot = (id, kind) => `assets/${id}/${id}_${kind}.webp`;
+const kinds = ['Display','Ad_Card'];
+/* Where each photo is cropped so the garment stays in frame (Display / Ad_Card) */
+const focusDefault = ['50% 30%','50% 22%'];
+const focus = {S010:['70% 62%','50% 50%']};
+const focusOf = (id, i) => (focus[id] || focusDefault)[i];
+const collectionImage = {evening:'S007',cocktail:'S009',outerwear:'S015',footwear:'S010'};
 const products = [
- ['7379','women','Rochie bordo cu corset','Burgundy corset dress','Rochie lungă cu bust structurat și bretele subțiri.','Long dress with a structured bodice and slim straps.'],
- ['7376','men','Costum negru elegant','Black tailored suit','Sacou negru croit, prezentat cu cămașă albă și cravată.','Tailored black jacket styled with a white shirt and tie.'],
- ['7372','outerwear','Palton bej cu cordon','Beige belted coat','Palton lung cu revere ample și cordon în talie.','Long coat with wide lapels and a tie belt.'],
- ['7371','footwear','Pantofi ivoire din dantelă','Ivory lace heels','Pantofi cu vârf ascuțit și barete subțiri.','Pointed-toe heels with slim straps.'],
- ['7366','women','Ținută mov cu dantelă','Purple lace outfit','Ținută cu guler înalt, mâneci lungi și nasturi frontali.','High-neck outfit with long sleeves and front buttons.'],
- ['7370','women','Rochie ivoire cu volane','Ivory ruffle dress','Rochie cu decolteu în V, mâneci lungi și fustă în straturi.','V-neck dress with long sleeves and a tiered skirt.'],
- ['7378','men','Sacou negru cu revere','Black tailored blazer','Sacou negru cu închidere cu nasturi și revere clasice.','Black single-breasted blazer with classic lapels.'],
- ['7377','outerwear','Geacă neagră matlasată','Black quilted jacket','Geacă matlasată cu guler înalt și buzunare laterale.','Quilted jacket with a high collar and side pockets.'],
- ['7367','footwear','Pantofi negri cu baretă','Black ankle-strap heels','Pantofi negri lucioși cu vârf ascuțit și toc subțire.','Glossy black pointed-toe heels with a slim heel.'],
- ['7373','footwear','Pantofi decupați cu baretă','Cutout slingback heels','Pantofi cu vârf ascuțit, decupaje și baretă la călcâi.','Pointed-toe heels with cutouts and a slingback strap.']
+ ['S001','cocktail','Rochie mini gri cu paiete','Grey sequin mini dress','Rochie mini fără bretele, cu paiete și croi drapat.','Strapless mini dress with sequins and draped styling.'],
+ ['S002','cocktail','Rochie ivoire din dantelă','Ivory lace dress','Rochie midi cu decolteu pe umeri, corset și mâneci lungi.','Midi dress with an off-the-shoulder neckline, corset bodice and long sleeves.'],
+ ['S003','evening','Rochie lungă argintie','Silver metallic gown','Rochie lungă metalizată, cu mâneci lungi, decolteu în inimă și fantă înaltă.','Long metallic gown with long sleeves, a sweetheart neckline and a high slit.'],
+ ['S004','evening','Rochie lungă neagră cu mărgele','Black beaded gown','Rochie lungă cu guler halter, aplicații din mărgele și croi pe corp.','Long fitted gown with a halter neckline and beaded detailing.'],
+ ['S005','evening','Rochie prună cu fustă amplă','Plum ball gown','Rochie lungă din satin, cu bust decorat cu cristale și fustă amplă.','Long satin gown with a crystal-trimmed bodice and a full skirt.'],
+ ['S006','cocktail','Rochie roz cu fundițe','Blush dress with crystal bows','Rochie scurtă cu bretele late și fundițe din cristale.','Short dress with wide straps and crystal bows.'],
+ ['S007','evening','Rochie lungă bleumarin cu perle','Navy gown with pearls','Rochie lungă cu umeri căzuți, mâneci bufante și detalii din perle.','Long gown with off-the-shoulder puff sleeves and pearl detailing.'],
+ ['S008','cocktail','Rochie neagră cu fustă clos','Black full-skirt dress','Rochie midi cu corset, fustă clos și bordură cu cristale.','Midi dress with a fitted bodice, full skirt and crystal trim.'],
+ ['S009','cocktail','Rochie roz cu trenă drapată','Pink dress with draped train','Rochie scurtă cu bust din dantelă și voal de satin drapat.','Short dress with a lace bodice and a draped satin train.'],
+ ['S010','footwear','Pantofi negri cu baretă','Black ankle-strap heels','Pantofi negri lucioși cu vârf ascuțit și toc subțire.','Glossy black pointed-toe heels with a slim heel.'],
+ ['S011','cocktail','Set mov cu dantelă','Plum lace set','Set din dantelă cu guler înalt, mâneci evazate și fustă lungă.','Lace set with a high neck, flared sleeves and a long skirt.'],
+ ['S012','outerwear','Palton matlasat gri','Grey quilted coat','Palton lung matlasat, cu guler larg și cordon în talie.','Long quilted coat with a wide collar and a tie belt.'],
+ ['S013','outerwear','Palton matlasat negru','Black quilted coat','Palton lung matlasat, cu guler cu aspect de blană și cordon.','Long quilted coat with a fur-look collar and a tie belt.'],
+ ['S014','outerwear','Palton matlasat ivoire','Ivory quilted coat','Palton lung matlasat, cu guler cu aspect de blană și cordon.','Long quilted coat with a fur-look collar and a tie belt.'],
+ ['S015','outerwear','Palton ivoire cu cordon','Ivory belted coat','Palton lung cu guler cu aspect de blană și cordon în talie.','Long coat with a fur-look collar and a tie belt.']
 ].map(([id,category,ro,en,descriptionRo,descriptionEn]) => ({id,category,name:{ro,en},description:{ro:descriptionRo,en:descriptionEn}}));
 const words = {
- ro:{collections:'Colecții',catalogue:'Catalog',contact:'Contact',season:'Colecția de iarnă · 2026',headline:'Eleganță în fiecare detaliu.',heroText:'Descoperă următoarea ta ținută preferată.',discover:'Descoperă colecția',explore:'Explorează colecțiile',all:'Toate',women:'Femei',men:'Bărbați',outerwear:'Haine de exterior',footwear:'Încălțăminte',filter:'Categorie',search:'Caută în catalog',placeholder:'De exemplu, rochie',saved:'Favorite',save:'Adaugă la favorite',remove:'Elimină din favorite',ask:'Întreabă despre produs',share:'Distribuie',copied:'Link copiat.',copyHelp:'Copiază linkul de mai jos.',offline:'Distribuirea prin link este disponibilă când site-ul este găzduit. Pentru detalii, contactează magazinul.',close:'Închide detaliile',empty:'Niciun produs nu corespunde căutării.',emptySaved:'Nu ai încă produse favorite.',count:'produse',one:'1 produs',view:'Vezi',giftTitle:'Dăruiește stil.',giftText:'Întreabă magazinul despre cardurile cadou Silvia Shop.',giftAction:'Întreabă despre carduri',events:'Evenimente',eventTitle:'Ne vedem la Silvia Shop.',eventText:'Contactează magazinul pentru informații despre următorul eveniment.',eventAction:'Întreabă despre evenimente',tagline:'Modă. Eleganță. Individualitate.',visit:'Întreabă cum ajungi',giftSubject:'Carduri cadou Silvia Shop',eventSubject:'Evenimente Silvia Shop',visitSubject:'Adresă Silvia Shop'},
- en:{collections:'Collections',catalogue:'Catalogue',contact:'Contact',season:'The winter edit · 2026',headline:'Elegance in every detail.',heroText:'Discover your next favourite look.',discover:'Discover the collection',explore:'Explore our collections',all:'All',women:'Women',men:'Men',outerwear:'Outerwear',footwear:'Footwear',filter:'Category',search:'Search the catalogue',placeholder:'For example, dress',saved:'Favourites',save:'Save to favourites',remove:'Remove from favourites',ask:'Ask about this item',share:'Share',copied:'Link copied.',copyHelp:'Copy the link below.',offline:'Product links can be shared once the site is hosted. Contact the shop for product details.',close:'Close product details',empty:'No products match your search.',emptySaved:'You have no saved favourites yet.',count:'products',one:'1 product',view:'View',giftTitle:'Give the gift of style.',giftText:'Ask the boutique about Silvia Shop gift cards.',giftAction:'Ask about gift cards',events:'Events',eventTitle:'See you at Silvia Shop.',eventText:'Contact the boutique for details about its next event.',eventAction:'Ask about events',tagline:'Fashion. Elegance. Individuality.',visit:'Ask for directions',giftSubject:'Silvia Shop gift cards',eventSubject:'Silvia Shop events',visitSubject:'Silvia Shop address'}
+ ro:{collections:'Colecții',catalogue:'Catalog',contact:'Contact',season:'Colecția de iarnă · 2026',headline:'Eleganță în fiecare detaliu.',heroText:'Descoperă următoarea ta ținută preferată.',discover:'Descoperă colecția',explore:'Explorează colecțiile',all:'Toate',evening:'Rochii de seară',cocktail:'Rochii de cocktail',outerwear:'Paltoane',footwear:'Încălțăminte',code:'cod',filter:'Categorie',search:'Caută în catalog',placeholder:'De exemplu, rochie',saved:'Favorite',save:'Adaugă la favorite',remove:'Elimină din favorite',ask:'Întreabă despre produs',share:'Distribuie',copied:'Link copiat.',copyHelp:'Copiază linkul de mai jos.',offline:'Distribuirea prin link este disponibilă când site-ul este găzduit. Pentru detalii, contactează magazinul.',close:'Închide detaliile',empty:'Niciun produs nu corespunde căutării.',emptySaved:'Nu ai încă produse favorite.',count:'produse',one:'1 produs',view:'Vezi',giftTitle:'Dăruiește stil.',giftText:'Întreabă magazinul despre cardurile cadou Silvia Shop.',giftAction:'Întreabă despre carduri',events:'Evenimente',eventTitle:'Ne vedem la Silvia Shop.',eventText:'Contactează magazinul pentru informații despre următorul eveniment.',eventAction:'Întreabă despre evenimente',tagline:'Modă. Eleganță. Individualitate.',visit:'Întreabă cum ajungi',giftSubject:'Carduri cadou Silvia Shop',eventSubject:'Evenimente Silvia Shop',visitSubject:'Adresă Silvia Shop'},
+ en:{collections:'Collections',catalogue:'Catalogue',contact:'Contact',season:'The winter edit · 2026',headline:'Elegance in every detail.',heroText:'Discover your next favourite look.',discover:'Discover the collection',explore:'Explore our collections',all:'All',evening:'Evening gowns',cocktail:'Cocktail dresses',outerwear:'Coats',footwear:'Footwear',code:'code',filter:'Category',search:'Search the catalogue',placeholder:'For example, dress',saved:'Favourites',save:'Save to favourites',remove:'Remove from favourites',ask:'Ask about this item',share:'Share',copied:'Link copied.',copyHelp:'Copy the link below.',offline:'Product links can be shared once the site is hosted. Contact the shop for product details.',close:'Close product details',empty:'No products match your search.',emptySaved:'You have no saved favourites yet.',count:'products',one:'1 product',view:'View',giftTitle:'Give the gift of style.',giftText:'Ask the boutique about Silvia Shop gift cards.',giftAction:'Ask about gift cards',events:'Events',eventTitle:'See you at Silvia Shop.',eventText:'Contact the boutique for details about its next event.',eventAction:'Ask about events',tagline:'Fashion. Elegance. Individuality.',visit:'Ask for directions',giftSubject:'Silvia Shop gift cards',eventSubject:'Silvia Shop events',visitSubject:'Silvia Shop address'}
 };
 const $ = id => document.getElementById(id);
 const read = (key, fallback) => {try{return JSON.parse(localStorage.getItem('silvia-v2-'+key)) ?? fallback}catch{return fallback}};
@@ -391,7 +411,7 @@ let saved = new Set(read('favourites',[]));
 let category = 'all';
 let savedOnly = false;
 let active = null;
-const categories = ['women','men','outerwear','footwear'];
+const categories = ['evening','cocktail','outerwear','footwear'];
 const email = 'erminadaniela@yahoo.com';
 const mail = subject => 'mailto:'+email+(subject ? '?subject='+encodeURIComponent(subject) : '');
 const fold = value => value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
@@ -412,10 +432,10 @@ function splitWords(el, text){
 }
 
 /* ---------- Static setup ---------- */
-$('heroImage').src = assets['7372'];
-$('heroImage').style.objectPosition = focus['7372'];
-$('floatImage').src = assets['7371'];
-$('floatImage').style.objectPosition = focus['7371'];
+$('heroImage').src = shot('S005','Display');
+$('heroImage').style.objectPosition = '50% 18%';
+$('floatImage').src = shot('S010','Display');
+$('floatImage').style.objectPosition = focusOf('S010',0);
 $('emailLink').href = mail();
 $('facebookLink').href = 'https://www.facebook.com/share/194xi7qsko/?mibextid=wwXIfr';
 $('giant').innerHTML = 'Silvia Shop'.split('').map((c,i)=>`<span style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join('');
@@ -441,21 +461,32 @@ function renderCatalogue(){
     return (!savedOnly || saved.has(p.id)) && (category==='all' || p.category===category) && terms.every(term=>searchable.includes(term));
   });
   $('results').textContent = visible.length===1 ? t('one') : visible.length ? visible.length+' '+t('count') : t(savedOnly && !saved.size ? 'emptySaved' : 'empty');
-  $('products').innerHTML = visible.map((p,i) => `<article class="product" style="--d:${(i%4)*90}ms"><div class="media"><button class="photo" type="button" data-open="${p.id}" data-cursor aria-label="${p.name[lang]}"><img loading="lazy" src="${assets[p.id]}" style="object-position:${focus[p.id]}" alt="${p.name[lang]}"></button><button type="button" class="save heart" data-save="${p.id}">${heartSvg}</button></div><div class="p-info"><h3>${p.name[lang]}</h3><div class="meta">${t(p.category)}</div></div></article>`).join('');
+  $('products').innerHTML = visible.map((p,i) => `<article class="product" style="--d:${(i%4)*90}ms"><div class="media"><button class="photo" type="button" data-open="${p.id}" data-cursor aria-label="${p.name[lang]}"><img loading="lazy" src="${shot(p.id,kinds[0])}" style="object-position:${focusOf(p.id,0)}" alt="${p.name[lang]}"><img class="alt" loading="lazy" src="${shot(p.id,kinds[1])}" style="object-position:${focusOf(p.id,1)}" alt=""></button><button type="button" class="save heart" data-save="${p.id}">${heartSvg}</button></div><div class="p-info"><h3>${p.name[lang]}</h3><div class="meta"><span>${t(p.category)}</span><span>${p.id}</span></div></div></article>`).join('');
   $('products').querySelectorAll('.product').forEach(watch);
   syncHearts();
 }
+let shotIndex = 0;
+function showShot(i, animate){
+  if(!active)return;
+  shotIndex = i;
+  const img = $('detailImage');
+  img.src = shot(active.id,kinds[i]);
+  img.style.objectPosition = focusOf(active.id,i);
+  img.alt = active.name[lang]+' ('+(i+1)+'/2)';
+  img.parentElement.classList.toggle('flat', i===1);
+  if(animate)img.animate([{opacity:0,transform:'scale(1.04)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'ease-out'});
+  $('thumbs').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+}
 function renderDetail(){
   if(!active)return;
-  $('detailImage').src = assets[active.id];
-  $('detailImage').style.objectPosition = focus[active.id];
-  $('detailImage').alt = active.name[lang];
   $('detailTitle').textContent = active.name[lang];
-  $('detailCategory').textContent = t(active.category);
+  $('detailCategory').textContent = t(active.category)+', '+t('code')+' '+active.id;
   $('detailDescription').textContent = active.description[lang];
-  $('askProduct').href = mail(active.name[lang]);
+  $('askProduct').href = mail(active.name[lang]+' ('+active.id+')');
   $('saveProduct').textContent = t(saved.has(active.id)?'remove':'save');
   $('saveProduct').setAttribute('aria-pressed',String(saved.has(active.id)));
+  $('thumbs').innerHTML = kinds.map((k,i)=>`<button type="button" data-shot="${i}" aria-label="${active.name[lang]} ${i+1}/2"><img src="${shot(active.id,k)}" style="object-position:${focusOf(active.id,i)}" alt=""></button>`).join('');
+  showShot(shotIndex,false);
 }
 function renderMarquee(){
   const unit = categories.map(k=>`<span>${t(k)}</span><i>✦</i>`).join('');
@@ -480,7 +511,7 @@ function renderLanguage(){
   $('collectionTiles').innerHTML = categories.map((key,index)=>{
     const n = products.filter(p=>p.category===key).length;
     const id = collectionImage[key];
-    return `<a class="collection" href="#catalogue" data-category="${key}" style="--d:${index*120}"><img loading="lazy" src="${assets[id]}" style="object-position:${focus[id]}" alt=""><span class="c-info"><span><span class="c-name">${t(key)}</span><span class="c-count">${n} ${t('count')}</span></span><span class="c-arrow">${arrowSvg}</span></span></a>`;
+    return `<a class="collection" href="#catalogue" data-category="${key}" style="--d:${index*120}"><img loading="lazy" src="${shot(id,'Display')}" style="object-position:${focusOf(id,0)}" alt=""><span class="c-info"><span><span class="c-name">${t(key)}</span><span class="c-count">${n===1?t('one'):n+' '+t('count')}</span></span><span class="c-arrow">${arrowSvg}</span></span></a>`;
   }).join('');
   $('filters').innerHTML = ['all',...categories].map(key=>`<button class="chip" type="button" data-category="${key}">${t(key)}</button>`).join('');
   renderCatalogue();
@@ -500,6 +531,7 @@ function syncProduct(){
     return;
   }
   resetShare();
+  if(!$('detail').open)shotIndex = 0;
   renderDetail();
   if(!$('detail').open)$('detail').showModal();
 }
@@ -526,6 +558,10 @@ function toggleSave(id){
 }
 
 /* ---------- Events ---------- */
+$('thumbs').addEventListener('click',event=>{
+  const b = event.target.closest('[data-shot]');
+  if(b)showShot(Number(b.dataset.shot),true);
+});
 document.addEventListener('click',event=>{
   const item = event.target.closest('[data-category],[data-open],[data-save]');
   if(!item)return;
